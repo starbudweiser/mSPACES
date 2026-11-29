@@ -61,15 +61,15 @@ final class SeparatorManager: NSObject {
             item.length = style(id).width
             item.button?.image = style(id).image
             item.button?.imagePosition = .imageOnly
-            item.button?.toolTip = L("hint")
+            // Pas d'info-bulle sur l'icône : macOS 27 peut la laisser affichée. L'aide est dans le menu.
+            item.button?.toolTip = nil
         }
     }
 
     /// Menu ouvert à la main sous l'icône (jamais statusItem.menu : mal placé sur plusieurs écrans).
     @objc private func clicked(_ sender: NSStatusBarButton) {
         guard let id = Int(sender.identifier?.rawValue ?? "") else { return }
-        let menu = buildMenu(id)
-        menu.popUp(positioning: nil, at: NSPoint(x: 0, y: sender.isFlipped ? sender.bounds.maxY + 4 : -4), in: sender)
+        items[id]?.showMenu(buildMenu(id))
     }
 
     private func buildMenu(_ id: Int) -> NSMenu {
@@ -81,6 +81,9 @@ final class SeparatorManager: NSObject {
         }
         add(L("new"), #selector(newSeparator), to: menu)
         add(L("remove"), ids.count > 1 ? #selector(removeSeparator(_:)) : #selector(noop), tag: id, to: menu)
+        let hint = NSMenuItem(title: L("hint"), action: nil, keyEquivalent: "")
+        hint.isEnabled = false
+        menu.addItem(hint)
         menu.addItem(.separator())
         if #available(macOS 14.0, *) {
             menu.addItem(NSMenuItem.sectionHeader(title: L("section")))
