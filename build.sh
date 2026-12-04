@@ -36,7 +36,7 @@ cat > "$APP/Contents/Info.plist" <<PL
 <key>CFBundleLocalizations</key><array><string>fr</string><string>en</string><string>es</string><string>it</string></array>
 </dict></plist>
 PL
-/Volumes/SKYRIM/TOOLS/MAC/_tools/sign_app.sh "$APP" "$VERSION"
+"/Volumes/OWC 6To/TAF/DEV/_TOOLS/sign_app.sh" "$APP" "$VERSION"
 [ $DEV = 1 ] && { echo "Dev : $APP"; exit 0; }
 [ $DEV = 1 ] && { echo "Dev : $APP"; exit 0; }
 DEST="$HOME/Applications/Applications Personnelles"; mkdir -p "$DEST"
