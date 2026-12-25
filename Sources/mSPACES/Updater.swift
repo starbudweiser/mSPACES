@@ -71,15 +71,37 @@ final class Updater {
         try fm.moveItem(at: tmp, to: zip)
         try run("/usr/bin/ditto", ["-x", "-k", zip.path, work.path])
         guard let newApp = try fm.contentsOfDirectory(at: work, includingPropertiesForKeys: nil).first(where: { $0.pathExtension == "app" }) else { throw CocoaError(.fileReadCorruptFile) }
-        try run("/usr/bin/codesign", ["--verify", "--deep", "--strict", newApp.path])
-        guard let team = teamID(Bundle.main.bundleURL.path), teamID(newApp.path) == team else { throw CocoaError(.fileReadNoPermission) }
-        // Remplacement après la fin de l'appli, puis relance.
-        let dest = Bundle.main.bundleURL.path
-        let script = "while kill -0 \(ProcessInfo.processInfo.processIdentifier) 2>/dev/null; do sleep 0.3; done; rm -rf '\(dest)' && cp -R '\(newApp.path)' '\(dest)' && open '\(dest)'; rm -rf '\(work.path)'"
+        guard let team = teamID(Bundle.main.bundleURL.path) else { throw CocoaError(.fileReadNoPermission) }
+        let dest = Bundle.main.bundleURL
+        try Self.replace(dest, with: newApp) { staged in
+            try run("/usr/bin/codesign", ["--verify", "--deep", "--strict", staged.path])
+            guard teamID(staged.path) == team else { throw CocoaError(.fileReadNoPermission) }
+        }
+        // Relance après la fin de l'appli. Le chemin passe en argument, jamais dans le texte du script.
         let p = Process()
-        p.executableURL = URL(fileURLWithPath: "/bin/sh"); p.arguments = ["-c", script]
+        p.executableURL = URL(fileURLWithPath: "/bin/sh")
+        p.arguments = ["-c", "while kill -0 \"$1\" 2>/dev/null; do sleep 0.3; done; open \"$2\"", "sh",
+                       String(ProcessInfo.processInfo.processIdentifier), dest.path]
         try p.run()
         NSApp.terminate(nil)
+    }
+
+    /// Copie la nouvelle appli à côté (dossier temporaire du même volume), la vérifie, puis l'échange avec l'ancienne.
+    /// En cas d'échec, l'appli en place reste telle quelle. Rien n'est supprimé : macOS vide ses dossiers temporaires.
+    static func replace(_ dest: URL, with source: URL, verify: (URL) throws -> Void) throws {
+        let fm = FileManager.default
+        let staging = try fm.url(for: .itemReplacementDirectory, in: .userDomainMask, appropriateFor: dest, create: true)
+        let staged = staging.appendingPathComponent(dest.lastPathComponent)
+        try fm.copyItem(at: source, to: staged)
+        try verify(staged)
+        // Échange atomique ; les volumes qui ne le permettent pas passent par deux renommages, avec retour en arrière.
+        if renamex_np(staged.path, dest.path, UInt32(RENAME_SWAP)) == 0 { return }
+        let backup = staging.appendingPathComponent("previous.app")
+        try fm.moveItem(at: dest, to: backup)
+        do { try fm.moveItem(at: staged, to: dest) } catch {
+            try fm.moveItem(at: backup, to: dest)
+            throw error
+        }
     }
 
     private func teamID(_ path: String) -> String? {
