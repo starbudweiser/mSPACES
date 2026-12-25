@@ -27,7 +27,7 @@ mSPACES adds separators to your macOS menu bar so related items sit together in 
 
 ## Install
 
-**[Download the latest notarized release](https://github.com/starbudweiser/mSPACES/releases/latest)**, unzip it and move **mSPACES.app** to your Applications folder. Requires **macOS 13 Ventura** or later.
+**[Download the latest notarized release](https://github.com/starbudweiser/mSPACES/releases/latest)**, unzip it and move **mSPACES.app** to your Applications folder. Requires an Apple Silicon Mac with **macOS 13 Ventura** or later.
 
 ## Build
 
@@ -35,7 +35,7 @@ mSPACES adds separators to your macOS menu bar so related items sit together in 
 ./build.sh
 ```
 
-Requires macOS 13 or later and the Swift toolchain.
+Requires macOS 13 or later on Apple Silicon and the Swift toolchain.
 
 ## Languages
 
@@ -55,7 +55,7 @@ MIT License, © 2026 Starbudweiser. See [LICENSE](LICENSE).
 
 mSPACES ajoute des séparateurs à la barre de menus de macOS pour regrouper les éléments qui vont ensemble. Cliquez sur un séparateur et choisissez « Nouveau » pour en ajouter un ; maintenez Commande et faites glisser un séparateur pour le déplacer. Chaque séparateur peut être un espace, une tabulation, un point, une barre, un tiret ou un tiret long.
 
-Installation : téléchargez la [dernière version notarisée](https://github.com/starbudweiser/mSPACES/releases/latest), décompressez-la et placez **mSPACES.app** dans Applications (macOS 13 Ventura ou plus récent).
+Installation : téléchargez la [dernière version notarisée](https://github.com/starbudweiser/mSPACES/releases/latest), décompressez-la et placez **mSPACES.app** dans Applications (Mac Apple Silicon, macOS 13 Ventura ou plus récent).
 
 Interface en français, anglais, espagnol et italien, choisie d'après la langue du Mac (anglais sinon). Licence MIT, © 2026 Starbudweiser. Questions et bugs : [Issues GitHub](https://github.com/starbudweiser/mSPACES/issues).
 
