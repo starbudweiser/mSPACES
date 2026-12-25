@@ -14,15 +14,15 @@ mSPACES is made by Starbudweiser & Claude Code (Anthropic). MIT License, © 2026
 
 mSPACES is part of the **DESKTOP MAC TOOLKIT**, Starbudweiser's collection of macOS apps.
 
-mSPACES adds separators to your macOS menu bar so related items sit together in groups. Click a separator and choose "New Separator" to add another one; hold Command and drag a separator to move it. Each separator can be a space, a tab, a dot, a bar or a dash. Available in English, French, Spanish and Italian, with automatic updates from GitHub releases.
+mSPACES adds separators to your macOS menu bar so related items sit together in groups. Click a separator and choose "New" to add another one; hold Command and drag a separator to move it. Each separator can be a space, a tab, a dot, a bar, a dash or a long dash. Available in English, French, Spanish and Italian, with automatic updates from GitHub releases.
 
 ![Menu bar icons grouped by mSPACES separators, with the menu of one separator open to add or remove a separator and pick its style.](docs/screenshot.png)
 
 ## Features
 
 - Separators in the menu bar to group related items.
-- Click a separator and choose "New Separator" to add another one; hold Command and drag a separator to move it.
-- Each separator can be a space, a tab, a dot, a bar or a dash.
+- Click a separator and choose "New" to add another one; hold Command and drag a separator to move it.
+- Each separator can be a space, a tab, a dot, a bar, a dash or a long dash.
 - Automatic updates from GitHub releases.
 
 ## Install
@@ -53,7 +53,7 @@ MIT License, © 2026 Starbudweiser. See [LICENSE](LICENSE).
 
 ## Français
 
-mSPACES ajoute des séparateurs à la barre de menus de macOS pour regrouper les éléments qui vont ensemble. Cliquez sur un séparateur et choisissez « Nouveau séparateur » pour en ajouter un ; maintenez Commande et faites glisser un séparateur pour le déplacer. Chaque séparateur peut être un espace, une tabulation, un point, une barre ou un tiret.
+mSPACES ajoute des séparateurs à la barre de menus de macOS pour regrouper les éléments qui vont ensemble. Cliquez sur un séparateur et choisissez « Nouveau » pour en ajouter un ; maintenez Commande et faites glisser un séparateur pour le déplacer. Chaque séparateur peut être un espace, une tabulation, un point, une barre, un tiret ou un tiret long.
 
 Installation : téléchargez la [dernière version notarisée](https://github.com/starbudweiser/mSPACES/releases/latest), décompressez-la et placez **mSPACES.app** dans Applications (macOS 13 Ventura ou plus récent).
 
